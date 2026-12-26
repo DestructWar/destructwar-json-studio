@@ -1,0 +1,344 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+main[data-mode="edit"],
+main[data-mode="tree"] {
+  grid-template-columns: 1fr 1fr;
+}
+main[data-mode="compare"] {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+main[data-mode="compare"] #pane-diff {
+  grid-column: 1 / -1;
+}
+main[data-mode="edit"] :is(#pane-b, #pane-tree, #pane-diff),
+main[data-mode="tree"] :is(#pane-b, #pane-out, #pane-diff),
+main[data-mode="compare"] :is(#pane-out, #pane-tree) {
+  display: none;
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+.pane > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px 8px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.pane > header .end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pane.over {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.editor {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font: 13px/21px var(--mono);
+}
+.editor .gutter,
+.editor .paint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre;
+  tab-size: 4;
+}
+.editor .gutter {
+  left: 0;
+  width: 56px;
+  padding-right: 14px;
+  text-align: right;
+  color: #6f6f6f;
+}
+.editor .gutter div {
+  height: 21px;
+}
+.editor .gutter .bad {
+  color: var(--error);
+  font-weight: 700;
+}
+.editor .paint {
+  left: 56px;
+  right: 0;
+}
+.editor .paint > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 12px 0 4px;
+  will-change: transform;
+}
+.editor .paint .line {
+  height: 21px;
+}
+.editor .paint .bad {
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+}
+.editor textarea {
+  position: absolute;
+  inset: 0 0 0 56px;
+  width: calc(100% - 56px);
+  height: 100%;
+  padding: 12px 12px 40px 4px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--accent);
+  font: inherit;
+  white-space: pre;
+  tab-size: 4;
+  overflow: auto;
+}
+.editor.plain textarea {
+  color: var(--text);
+}
+.editor textarea::placeholder {
+  color: #777;
+}
+.k {
+  color: #fff;
+}
+.s {
+  color: #bdbdbd;
+}
+.n {
+  color: #f3cf5b;
+}
+.l {
+  color: #f3cf5b;
+  font-style: italic;
+}
+.p {
+  color: #7a7a7a;
+}
+svg.s {
+  color: inherit;
+}
+.output {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  font-size: 13px;
+}
+.output:focus-visible {
+  outline-offset: -2px;
+}
+.output.mono {
+  line-height: 21px;
+}
+.output .line {
+  white-space: pre;
+  tab-size: 4;
+  padding-left: 70px;
+}
+.output .line > b {
+  position: absolute;
+  left: 0;
+  width: 42px;
+  text-align: right;
+  font-weight: 400;
+  color: #6f6f6f;
+  user-select: none;
+}
+.output textarea {
+  width: 100%;
+  height: 100%;
+  padding: 12px 16px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: #d0d0d0;
+  font: 13px/21px var(--mono);
+  word-break: break-all;
+}
+.node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 16px;
+  white-space: pre;
+  cursor: default;
+}
+.node:hover {
+  background: var(--hover);
+}
+.node[aria-selected="true"] {
+  background: var(--raised);
+  box-shadow: inset 2px 0 var(--accent);
+}
+.node button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.node button svg {
+  transition: transform 0.15s;
+}
+.node[aria-expanded="true"] button svg {
+  transform: rotate(90deg);
+}
+.node .gap {
+  width: 20px;
+  flex: none;
+}
+.node mark,
+.node.hit .hitme {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: inherit;
+  border-radius: 3px;
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px 4px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: #cfcfcf;
+  font-size: 13px;
+}
+.change {
+  display: grid;
+  grid-template-columns: 96px minmax(140px, 320px) 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid #1a1a1a;
+}
+.change:hover {
+  background: var(--hover);
+}
+.change .op {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.change .vals {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  align-items: center;
+}
+.change .vals code {
+  max-width: 50%;
+  color: #cfcfcf;
+}
+.change .vals del {
+  color: #8b8b8b;
+}
+.op.add .icon {
+  color: var(--success);
+}
+.op.remove .icon {
+  color: var(--error);
+}
+.op.change-op .icon {
+  color: var(--accent);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.status strong {
+  font-weight: 600;
+  color: var(--text);
+}
+.status button {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: #666;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 820px) {
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+  main,
+  main[data-mode] {
+    display: flex;
+    flex-direction: column;
+  }
+  .pane {
+    height: 62dvh;
+  }
+  .pane > header {
+    flex-wrap: wrap;
+  }
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px 0;
+  }
+  .nav {
+    height: 44px;
+    order: 3;
+    width: 100%;
+  }
+  .change {
+    grid-template-columns: 90px 1fr;
+  }
+  .change .vals {
+    grid-column: 1 / -1;
+  }
+  #diff {
+    min-height: 200px;
+  }
+  .status {
+    position: sticky;
+    bottom: 0;
+  }
+  #sample {
+    display: none;
+  }
+}

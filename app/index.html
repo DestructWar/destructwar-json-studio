@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestructWar JSON Studio</title>
+<meta name="description" content="Format, validate, minify, explore and compare JSON locally.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand"><i data-icon="json"></i><div>JSON Studio <span>DestructWar</span></div></h1>
+  <nav class="nav" id="mode" role="tablist" aria-label="Mode">
+    <button role="tab" data-value="edit"><i data-icon="code" class="s"></i>Format</button>
+    <button role="tab" data-value="tree"><i data-icon="folder-tree" class="s"></i>Tree</button>
+    <button role="tab" data-value="compare"><i data-icon="git-compare" class="s"></i>Compare</button>
+  </nav>
+  <div class="end">
+    <button class="btn ghost" id="sample">Load sample</button>
+    <button class="btn" id="open"><i data-icon="folder-open"></i>Open</button>
+    <input type="file" id="file" accept=".json,.jsonl,.geojson,.webmanifest,.map,application/json,text/plain" hidden>
+  </div>
+</header>
+<main id="main" data-mode="edit">
+  <section class="pane" id="pane-a">
+    <header><h2 id="title-a">Source</h2><span class="muted small truncate" id="name-a"></span>
+      <div class="end"><button class="btn sm ghost square" id="clear" data-tip="Clear" aria-label="Clear source"><i data-icon="trash" class="s"></i></button></div></header>
+    <div id="editor-a" class="editor"></div>
+  </section>
+  <section class="pane" id="pane-b">
+    <header><h2>Changed version</h2><span class="muted small truncate" id="name-b"></span>
+      <div class="end"><button class="btn sm" id="open-b"><i data-icon="folder-open" class="s"></i>Open</button><button class="btn sm" id="swap"><i data-icon="sync" class="s"></i>Swap</button></div><input type="file" id="file-b" hidden></header>
+    <div id="editor-b" class="editor"></div>
+  </section>
+  <section class="pane" id="pane-out">
+    <header>
+      <div class="seg" id="style" role="group" aria-label="Output style">
+        <button data-value="2">2 spaces</button><button data-value="4">4 spaces</button><button data-value="tab">Tabs</button><button data-value="min">Minified</button>
+      </div>
+      <label class="check small"><input type="checkbox" id="sort">Sort keys</label>
+      <div class="end"><button class="btn sm" id="copy"><i data-icon="copy" class="s"></i>Copy</button><button class="btn sm primary" id="save"><i data-icon="download" class="s"></i>Save</button></div>
+    </header>
+    <div class="output mono" id="output" tabindex="0" aria-label="Formatted output"></div>
+  </section>
+  <section class="pane" id="pane-tree">
+    <header>
+      <label class="search grow"><span class="sr">Search the tree</span><i data-icon="search"></i><input class="input" id="find" type="search" placeholder="Search keys and values" autocomplete="off" spellcheck="false"></label>
+      <span class="muted small num" id="found"></span>
+      <div class="end"><button class="btn sm" id="expand">Expand all</button><button class="btn sm" id="collapse">Collapse</button></div>
+    </header>
+    <div class="output mono" id="tree" role="tree" aria-label="JSON tree" tabindex="0"></div>
+    <footer class="crumb"><code class="grow truncate" id="path">Select a row to see its path</code><button class="btn sm ghost" id="copy-path" hidden><i data-icon="copy" class="s"></i>Path</button><button class="btn sm ghost" id="copy-pointer" hidden><i data-icon="copy" class="s"></i>Pointer</button><button class="btn sm ghost" id="copy-value" hidden><i data-icon="copy" class="s"></i>Value</button></footer>
+  </section>
+  <section class="pane" id="pane-diff">
+    <header><h2 id="diff-title">Differences</h2><div class="end"><div class="seg" id="ops" role="group" aria-label="Filter differences"><button data-value="all">All</button><button data-value="add">Added</button><button data-value="remove">Removed</button><button data-value="change">Changed</button></div><button class="btn sm" id="save-diff"><i data-icon="download" class="s"></i>Report</button></div></header>
+    <div class="output" id="diff" tabindex="0"></div>
+  </section>
+</main>
+<footer class="status" id="status" role="status"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
